@@ -1,0 +1,27 @@
+name: Import tested Spatial Studio source
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and unpack the reviewed source
+        run: |
+          set -euo pipefail
+          archive='spatial-studio-source (2).zip'
+          echo '7d336d30b6b06cf4b87f68994b093072c311cb31606c36c4549c01dec0dae8d8'"  $archive" | sha256sum -c -
+          unzip -o "$archive"
+          git add -- .gitignore README.md THIRD_PARTY.md design-system examples package-lock.json package.json scripts skills ui-kit vendor-licenses vite.config.js
+          git rm -- "$archive"
+          git diff --cached --check
+      - name: Commit the reviewed source tree
+        run: |
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import tested Spatial Studio source and agent skills'
+          git push origin HEAD:refs/heads/main
