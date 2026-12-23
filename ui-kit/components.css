@@ -1,0 +1,30 @@
+.z3d-button {
+  font: inherit;
+  font-weight: 700;
+  background: var(--z3d-accent);
+  color: var(--z3d-accent-ink);
+  padding: .55rem .9rem;
+  border: 0;
+  border-radius: var(--z3d-radius-control);
+  min-block-size: var(--z3d-target);
+}
+
+.z3d-button:focus-visible {
+  outline: 3px solid var(--z3d-focus);
+  outline-offset: 4px;
+}
+
+.z3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--z3d-gap);
+}
+
+.z3d-toolbar[hidden] { display: none; }
+
+.z3d-panel {
+  border: 1px solid var(--z3d-panel-line);
+  border-radius: var(--z3d-radius-panel);
+  background: radial-gradient(ellipse at 42% 39%, var(--z3d-panel-glow), var(--z3d-panel) 72%);
+}

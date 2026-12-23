@@ -1,0 +1,15 @@
+{
+  "name": "3d-ui-agent-skills",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && cp -r vendor-licenses dist/",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test scripts/validate.test.cjs",
+    "test:browser": "node --test scripts/*.spec.cjs"
+  },
+  "dependencies": { "@pmndrs/uikit": "1.0.78", "three": "0.188.0" },
+  "devDependencies": { "playwright": "1.66.1", "vite": "8.4.5" }
+}

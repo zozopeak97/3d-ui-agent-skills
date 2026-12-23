@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial card design showcase</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<link rel="stylesheet" href="../../ui-kit/components.css">
+<style>
+  :root { color-scheme: dark; font: 100%/1.6 system-ui,sans-serif; background: var(--z3d-canvas); color: var(--z3d-text); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { max-inline-size: 53rem; min-block-size: 100vh; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+  h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -.055em; margin: .5rem 0 1rem; }
+  .kicker { color: var(--z3d-accent); letter-spacing: .13em; font-size: .8rem; font-weight: 700; }
+  p { max-inline-size: 48ch; }
+  .controls { margin-block: 1.5rem; }
+  .stage { display: grid; place-items: center; perspective: var(--z3d-perspective); perspective-origin: 50% 48%; overflow: hidden; min-block-size: 16rem; }
+  .object { width: min(52%, 15rem); aspect-ratio: 1.45; position: relative; transform-style: preserve-3d; }
+  .tile { position: absolute; inset: 0; border-radius: .85rem; border: 2px solid #c4fdeb; background: linear-gradient(135deg, #b1f8e0, #59bdae); }
+  .rear { background: #686bd0; border-color: #b4bbff; }
+  .front { display: grid; place-items: center; color: #172143; font-weight: 850; letter-spacing: .09em; }
+  @supports (transform-style: preserve-3d) and (perspective: 850px) {
+    [data-view="spatial"] .object { transform: rotateX(28deg) rotateY(-25deg); }
+    [data-view="spatial"] .front { transform: translateZ(1.75rem); }
+    [data-view="spatial"] .rear { transform: translateZ(-1.75rem); }
+  }
+  .object, .tile { transition: transform var(--z3d-motion) ease-out; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">SPATIAL UI / 01</div>
+  <h1>One card, two views.</h1>
+  <p>Switch the preview between flat and 3D. The control stays visible and keeps keyboard focus in either view.</p>
+  <div class="z3d-toolbar controls" id="controls" hidden>
+    <button class="z3d-button" type="button" id="view" aria-pressed="false">3D view</button>
+    <span id="status" aria-live="polite">Flat preview</span>
+  </div>
+  <div class="z3d-panel stage" id="stage" data-view="flat" aria-hidden="true">
+    <div class="object"><div class="tile rear"></div><div class="tile front">CARD 01</div></div>
+  </div>
+  <noscript><p>The flat preview is shown. JavaScript is needed only to switch views.</p></noscript>
+</main>
+<script>
+  const controls = document.querySelector('#controls');
+  const toggle = document.querySelector('#view');
+  const status = document.querySelector('#status');
+  const stage = document.querySelector('#stage');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  function render(spatial) {
+    toggle.setAttribute('aria-pressed', String(spatial));
+    stage.dataset.view = spatial ? 'spatial' : 'flat';
+    status.textContent = spatial ? '3D preview' : 'Flat preview';
+  }
+  if (CSS.supports('transform-style', 'preserve-3d') && CSS.supports('perspective', '850px')) {
+    controls.hidden = false;
+    render(!preference.matches);
+    toggle.addEventListener('click', () => render(stage.dataset.view === 'flat'));
+    preference.addEventListener('change', event => { if (event.matches) render(false); });
+  } else {
+    status.textContent = '3D transforms are not available. Flat preview shown.';
+    toggle.hidden = true;
+    controls.hidden = false;
+  }
+</script>
+</body>
+</html>

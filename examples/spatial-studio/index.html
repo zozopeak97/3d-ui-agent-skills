@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Knot · Spatial Studio</title>
+  <link rel="stylesheet" href="../../design-system/tokens.css">
+  <link rel="stylesheet" href="../../ui-kit/components.css">
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<main class="studio" data-material="mint">
+  <header class="mast"><span class="wordmark"><i aria-hidden="true"></i> SPATIAL STUDIO</span><a href="#exhibit">OPEN EXHIBIT <span aria-hidden="true">↘</span></a></header>
+  <section class="hero" aria-labelledby="title">
+    <img class="cover" src="./images/signal-knot.webp" alt="Amber metal ribbons twist into a knot above a circular plinth" width="1520" height="855" fetchpriority="high">
+    <div class="intro"><p class="eyebrow"><span></span> OBJECT STUDY / 001</p><h1 id="title">Signal<br><em>Knot.</em></h1><p class="deck">One form. Three finishes. An interactive study in how light changes what you see.</p><a class="z3d-button hero-cta" href="#exhibit">Explore the object <span aria-hidden="true">↓</span></a></div>
+    <div class="plate" aria-hidden="true"><span>PLATE 01</span><span>FORM / LIGHT / MATERIAL</span></div>
+  </section>
+  <section id="exhibit" class="exhibit" aria-labelledby="exhibit-title">
+    <div class="exhibit-title"><div><p class="eyebrow"><span></span> THE MATERIAL LAB</p><h2 id="exhibit-title">Make it yours.</h2></div><p>Pick a surface, then bring the object to life in 3D. Your finish stays selected when you switch views.</p></div>
+    <div class="workspace">
+      <section class="z3d-panel preview" aria-labelledby="preview-title">
+        <header class="pane-head"><h3 id="preview-title">Object viewer</h3><span id="mode-pill">FLAT</span></header>
+        <div class="canvas-wrap" aria-hidden="true"><canvas id="scene" hidden></canvas><div id="flat" class="flat"><img class="finish finish-mint" src="./images/mint.webp" alt="" loading="lazy" width="407" height="700"><img class="finish finish-violet" src="./images/violet.webp" alt="" loading="lazy" width="407" height="700"><img class="finish finish-copper" src="./images/copper.webp" alt="" loading="lazy" width="407" height="700"></div></div>
+        <div class="preview-foot"><span>SPECIMEN 01 / SURFACE STUDY</span><span id="material-readout">MINT ALLOY</span></div>
+      </section>
+      <section class="z3d-panel controls" aria-labelledby="control-title">
+        <p class="eyebrow"><span></span> INSPECTOR</p><h3 id="control-title">Finish &amp; view</h3>
+        <fieldset id="materials"><legend>Material</legend>
+          <label><input type="radio" name="material" value="mint" checked> <img src="./images/mint.webp" alt="" loading="lazy" width="44" height="44"><span>Mint alloy</span><small>01</small></label>
+          <label><input type="radio" name="material" value="violet"> <img src="./images/violet.webp" alt="" loading="lazy" width="44" height="44"><span>Violet ceramic</span><small>02</small></label>
+          <label><input type="radio" name="material" value="copper"> <img src="./images/copper.webp" alt="" loading="lazy" width="44" height="44"><span>Copper glass</span><small>03</small></label>
+        </fieldset>
+        <div class="z3d-toolbar view-tools"><button class="z3d-button" id="toggle" type="button" aria-pressed="false" hidden>3D view</button><button class="z3d-button secondary" id="left" type="button" hidden>Rotate left</button><button class="z3d-button secondary" id="right" type="button" hidden>Rotate right</button><button class="z3d-button secondary" id="reset" type="button" hidden>Reset view</button></div>
+        <p id="status" role="status">Flat preview. Choose a material, or load the 3D view.</p>
+        <noscript><p>The flat preview is available without JavaScript.</p></noscript>
+      </section>
+    </div>
+  </section>
+  <footer><b>SPATIAL STUDIO</b><span>OBJECT STUDIES / WEBGL &amp; MATERIAL DESIGN</span></footer>
+</main>
+<script type="module" src="./studio.js"></script>
+</body>
+</html>

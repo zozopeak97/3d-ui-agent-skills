@@ -1,0 +1,20 @@
+:root {
+  --z3d-canvas: #10132a;
+  --z3d-text: #f3f5ff;
+  --z3d-accent: #aff7df;
+  --z3d-accent-ink: #10132a;
+  --z3d-focus: #f8dc92;
+  --z3d-panel: #151833;
+  --z3d-panel-glow: #33386a;
+  --z3d-panel-line: #535d8b;
+  --z3d-gap: .75rem;
+  --z3d-radius-control: .5rem;
+  --z3d-radius-panel: 1rem;
+  --z3d-target: 44px;
+  --z3d-perspective: 850px;
+  --z3d-motion: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --z3d-motion: 0ms; }
+}
